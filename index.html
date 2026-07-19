@@ -51,6 +51,7 @@
         .section-header { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
         .section-header strong { font-size: 15px; color: #444; }
         .input-row { display: flex; gap: 8px; align-items: flex-end; width: 100%; }
+        .input-row { display: flex; gap: 8px; align-items: flex-end; width: 100%; }
         .input-item { display: flex; flex-direction: column; flex: 1; min-width: 0; }
         .hint { font-size: 10px; color: #999; margin-bottom: 2px; font-weight: bold; }
         input, select { padding: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; background: white; color: #333; width: 100%; box-sizing: border-box; }
@@ -134,7 +135,7 @@
     </div>
 
     <div id="ui-content">
-        <p class="app-description">戦車との体格差を比較します。</p>
+        <p class="app-description">戦車とマネキンの体格差を比較します。</p>
         
         <div class="input-group group-a">
             <div class="section-header"><strong>A</strong></div>
@@ -161,43 +162,9 @@
         </div>
 
         <div class="input-group group-tank">
-            <div class="section-header"><strong>戦車</strong></div>
+            <div class="section-header"><strong>戦車 (Pz.Kpfw.VI Tiger I)</strong></div>
             <div class="input-row">
-                <div class="input-item">
-                    <span class="hint">プリセット選択</span>
-                    <select id="tankPreset" onchange="selectTankPreset()">
-                        <option value="custom">カスタム（自由入力）</option>
-                        <option value="iii">III号戦車</option>
-                        <option value="iv" selected>IV号戦車</option>
-                        <option value="panther">パンター</option>
-                        <option value="tiger">ティーガーI</option>
-                        <option value="tiger2">ティーガーII</option>
-                        <option value="sherman">シャーマン</option>
-                        <option value="t34">T-34/85</option>
-                        <option value="is2">IS-2</option>
-                        <option value="kv2">KV-2</option>
-                        <option value="chiha">チハ (九七式中戦車)</option>
-                        <option value="maus">マウス</option>
-                        <option value="type10">10式戦車</option>
-                        <option value="abrams">M1エイブラムス</option>
-                        <option value="leopard2">レオパルド2</option>
-                        <option value="leclerc">ルクレール</option>
-                        <option value="t90">T-90</option>
-                    </select>
-                </div>
-            </div>
-            <div class="input-row">
-                <div class="input-item"><span class="hint">戦車名</span><input type="text" id="nameTank" value="IV号戦車" oninput="updateScene()"></div>
-                <div class="input-item" style="flex: 0.35;"><span class="hint">色</span><input type="color" id="colorTank" class="color-picker" value="#556b2f" oninput="updateScene()"></div>
-            </div>
-            <div class="input-row">
-                <div class="input-item"><span class="hint">全高 (cm)</span><input type="number" id="heightTank" value="268.0" step="1" oninput="updateScene()"></div>
-                <div class="input-item"><span class="hint">全長 (cm)</span><input type="number" id="lengthTank" value="662.0" step="1" oninput="updateScene()"></div>
-                <div class="input-item"><span class="hint">全幅 (cm)</span><input type="number" id="widthTank" value="288.0" step="1" oninput="updateScene()"></div>
-            </div>
-            <div class="input-row">
-                <div class="input-item"><span class="hint">大砲の長さ (cm)</span><input type="number" id="barrelLengthTank" value="280.0" step="1" oninput="updateScene()"></div>
-                <div class="input-item"><span class="hint">大砲の太さ/口径 (mm)</span><input type="number" id="barrelCaliberTank" value="75" step="1" oninput="updateScene()"></div>
+                <div class="input-item"><span class="hint">戦車の色</span><input type="color" id="colorTank" class="color-picker" value="#4a5056" oninput="updateScene()"></div>
             </div>
         </div>
 
@@ -245,25 +212,6 @@
     let initialPinchDist = null;
     let currentLayoutType = 'front'; 
 
-    const TANK_PRESETS = {
-        iii:      { length: 641, height: 250, width: 295, hullHeight: 160, turretHeight: 90, barrelLength: 210, barrelCaliber: 50, name: "III号戦車" },
-        iv:       { length: 662, height: 268, width: 288, hullHeight: 174, turretHeight: 94, barrelLength: 280, barrelCaliber: 75, name: "IV号戦車" },
-        panther:  { length: 886, height: 298, width: 343, hullHeight: 198, turretHeight: 100, barrelLength: 450, barrelCaliber: 75, name: "パンター" },
-        tiger:    { length: 845, height: 300, width: 370.5, hullHeight: 204, turretHeight: 96, barrelLength: 400, barrelCaliber: 88, name: "ティーガーI" },
-        tiger2:   { length: 1028, height: 309, width: 375, hullHeight: 209, turretHeight: 100, barrelLength: 620, barrelCaliber: 88, name: "ティーガーII" },
-        sherman:  { length: 589, height: 274, width: 262, hullHeight: 196, turretHeight: 78, barrelLength: 240, barrelCaliber: 75, name: "シャーマン" },
-        t34:      { length: 815, height: 274, width: 300, hullHeight: 184, turretHeight: 90, barrelLength: 400, barrelCaliber: 85, name: "T-34/85" },
-        is2:      { length: 960, height: 274, width: 309, hullHeight: 180, turretHeight: 94, barrelLength: 480, barrelCaliber: 122, name: "IS-2" },
-        kv2: { length: 695, height: 324, width: 332, hullHeight: 169, turretHeight: 155, barrelLength: 220, barrelCaliber: 152, name: "KV-2" },
-        chiha:    { length: 552, height: 223, width: 233, hullHeight: 145, turretHeight: 78, barrelLength: 180, barrelCaliber: 57, name: "チハ" },
-        maus:     { length: 1000, height: 370, width: 370, hullHeight: 220, turretHeight: 150, barrelLength: 450, barrelCaliber: 128, name: "マウス" },
-        type10:   { length: 942, height: 230, width: 324, hullHeight: 142, turretHeight: 88, barrelLength: 490, barrelCaliber: 120, name: "10式戦車" },
-        abrams:   { length: 980, height: 240, width: 366, hullHeight: 148, turretHeight: 92, barrelLength: 520, barrelCaliber: 120, name: "M1エイブラムス" },
-        leopard2: { length: 1097, height: 303, width: 376, hullHeight: 180, turretHeight: 123, barrelLength: 540, barrelCaliber: 120, name: "レオパルド2" },
-        leclerc:  { length: 987, height: 292, width: 371, hullHeight: 177, turretHeight: 115, barrelLength: 520, barrelCaliber: 120, name: "ルクレール" },
-        t90:      { length: 953, height: 223, width: 346, hullHeight: 136, turretHeight: 87, barrelLength: 510, barrelCaliber: 125, name: "T-90" }
-    };
-
     function init() {
         scene = new THREE.Scene();
         scene.background = new THREE.Color(0xffffff);
@@ -290,7 +238,6 @@
         window.switchView = switchView;
         window.swapAB = swapAB;
         window.shareToX = shareToX;
-        window.selectTankPreset = selectTankPreset;
         window.setLayoutType = setLayoutType;
         window.togglePanel = () => {
             const panel = document.getElementById('ui-panel');
@@ -299,7 +246,6 @@
             text.innerText = panel.classList.contains('collapsed') ? '開く' : '閉じる';
         };
 
-        updateLockState();
         updateScene();
         animate();
     }
@@ -319,35 +265,6 @@
             elA.value = elB.value;
             elB.value = tmp;
         });
-        updateScene();
-    }
-
-    function updateLockState() {
-        const presetKey = document.getElementById('tankPreset').value;
-        const isCustom = (presetKey === 'custom');
-        
-        const idsToLock = [
-            'nameTank', 'heightTank', 'lengthTank', 
-            'widthTank', 'barrelLengthTank', 'barrelCaliberTank'
-        ];
-        
-        idsToLock.forEach(id => {
-            document.getElementById(id).disabled = !isCustom;
-        });
-    }
-
-    function selectTankPreset() {
-        const presetKey = document.getElementById('tankPreset').value;
-        if (presetKey !== 'custom' && TANK_PRESETS[presetKey]) {
-            const preset = TANK_PRESETS[presetKey];
-            document.getElementById('nameTank').value = preset.name;
-            document.getElementById('heightTank').value = preset.height.toFixed(1);
-            document.getElementById('lengthTank').value = preset.length.toFixed(1);
-            document.getElementById('widthTank').value = preset.width.toFixed(1);
-            document.getElementById('barrelLengthTank').value = preset.barrelLength.toFixed(1);
-            document.getElementById('barrelCaliberTank').value = preset.barrelCaliber.toFixed(0);
-        }
-        updateLockState();
         updateScene();
     }
 
@@ -401,7 +318,7 @@
             const armLen = h * 0.38;
             const mesh = new THREE.Mesh(new THREE.BoxGeometry(torsoW*0.3, armLen, torsoW*0.3), bodyMat);
             mesh.position.y = -armLen * 0.5; anchor.add(mesh); group.add(anchor); group.arms.push(anchor);
-            anchor.rotation.z = side * (5 * Math.PI / 180);
+            anchor.rotation.z = side * (5 * Math.PI / 200);
         });
 
         group.legs = [];
@@ -444,35 +361,121 @@
         const treadH = hullH * 0.6; 
         const treadL = l * 0.95;
 
+        const treadOffset = w * 0.025;
+
         const treadLeft = new THREE.Mesh(new THREE.BoxGeometry(treadW, treadH, treadL), treadMat);
-        treadLeft.position.set(-w * 0.5 + treadW * 0.5, treadH * 0.5, 0); 
+        treadLeft.position.set(-w * 0.5 + treadW * 0.5 - treadOffset, treadH * 0.5, 0); 
 
         const treadRight = new THREE.Mesh(new THREE.BoxGeometry(treadW, treadH, treadL), treadMat);
-        treadRight.position.set(w * 0.5 - treadW * 0.5, treadH * 0.5, 0); 
+        treadRight.position.set(w * 0.5 - treadW * 0.5 + treadOffset, treadH * 0.5, 0); 
         group.add(treadLeft, treadRight);
 
         const clearance = treadH * 0.5; 
-        const bodyW = w; 
-        const bodyH = hullH - clearance; 
-        const bodyL = l * 0.92;
+        const totalHullH = hullH - clearance; 
         
-        const body = new THREE.Mesh(new THREE.BoxGeometry(bodyW, bodyH, bodyL), tankMat);
-        body.position.set(0, clearance + (bodyH * 0.5), 0); 
-        group.add(body);
+        const lowerH = (treadH - clearance) + 0.15; 
+        const upperH = totalHullH - lowerH; 
+        
+        const lowerW = w - (treadW * 2);
+        const lowerBody = new THREE.Mesh(new THREE.BoxGeometry(lowerW, lowerH, l * 0.92), tankMat);
+        lowerBody.position.set(0, clearance + (lowerH * 0.5), 0);
+        group.add(lowerBody);
+
+        const upperL = l * 0.92;
+        const upperShortenedL = upperL * 0.85; 
+        const upperBody = new THREE.Mesh(new THREE.BoxGeometry(w, upperH, upperShortenedL), tankMat);
+        const deltaL = upperL - upperShortenedL;
+        const upperY = clearance + lowerH + (upperH * 0.5);
+        upperBody.position.set(0, upperY, -deltaL * 0.5);
+        group.add(upperBody);
+
+        const fenderL = deltaL; 
+        const fenderH = 0.04;  
+        const fenderY = clearance + lowerH - (fenderH * 0.5); 
+        const fenderZ = (upperL * 0.5) - (fenderL * 0.5);      
+
+        const fenderW = (w - lowerW) * 0.5; 
+        
+        [-1, 1].forEach(side => {
+            const fender = new THREE.Mesh(new THREE.BoxGeometry(fenderW, fenderH, fenderL), tankMat);
+            fender.position.set(side * (lowerW * 0.5 + fenderW * 0.5), fenderY, fenderZ);
+            group.add(fender);
+        });
 
         const turretW = w * 0.7;
-        const turretL = l * 0.4;
-        const turret = new THREE.Mesh(new THREE.BoxGeometry(turretW, turretH, turretL), tankMat);
-        turret.position.set(0, hullH + turretH * 0.5, 0); 
-        group.add(turret);
+        const turretGroup = new THREE.Group();
+        turretGroup.position.set(0, hullH + turretH * 0.5, 0);
+
+        const cylinderR = turretW * 0.5;
+        const boxL = cylinderR;
+
+        const boxShape = new THREE.Shape();
+        const backW = turretW * 0.5;      
+        const frontW = (turretW * 0.70) * 0.5; 
+
+        boxShape.moveTo(-backW, 0);
+        boxShape.lineTo(-frontW, boxL);
+        boxShape.lineTo(frontW, boxL);
+        boxShape.lineTo(backW, 0);
+        boxShape.lineTo(-backW, 0);
+
+        const extrudeSettings = {
+            depth: turretH,
+            bevelEnabled: false
+        };
+
+        const turretMainGeo = new THREE.ExtrudeGeometry(boxShape, extrudeSettings);
+        turretMainGeo.center(); 
+        
+        const turretMain = new THREE.Mesh(turretMainGeo, tankMat);
+        turretMain.rotation.x = Math.PI * 0.5;
+        turretMain.position.set(0, 0, boxL * 0.5);
+        turretGroup.add(turretMain);
+
+        const turretBack = new THREE.Mesh(new THREE.CylinderGeometry(cylinderR, cylinderR, turretH, 32), tankMat);
+        turretBack.position.set(0, 0, 0);
+        turretGroup.add(turretBack);
+
+        const cupolaR = 80 * 0.01 * 0.5; 
+        const cupolaH = 20 * 0.01;      
+        const cupolaGeo = new THREE.CylinderGeometry(cupolaR, cupolaR, cupolaH, 24);
+        const cupolaMat = new THREE.MeshPhongMaterial({ color: color, transparent: true, opacity: 0.95 });
+        const cupola = new THREE.Mesh(cupolaGeo, cupolaMat);
+        
+        cupola.position.set(cylinderR * 0.45, turretH * 0.5 + cupolaH * 0.5, -cylinderR * 0.35);
+        turretGroup.add(cupola);
+
+        group.add(turretGroup);
 
         const barrelR = (barrelCaliberMm * 0.001) * 1.2; 
         const barrelL = barrelLCm * 0.01;
 
         const barrel = new THREE.Mesh(new THREE.CylinderGeometry(barrelR, barrelR, barrelL, 16), tankMat);
         barrel.rotation.x = Math.PI * 0.5;
-        barrel.position.set(0, hullH + turretH * 0.5, (barrelL * 0.5) + (turretL * 0.5));
+        barrel.position.set(0, hullH + turretH * 0.5, (barrelL * 0.5) + boxL);
         group.add(barrel);
+
+        const muzzleBrakeR = barrelR * 1.6; 
+        const muzzleBrakeL = 0.35;          
+        const muzzleBrakeGeo = new THREE.CylinderGeometry(muzzleBrakeR, muzzleBrakeR, muzzleBrakeL, 16);
+        const muzzleBrake = new THREE.Mesh(muzzleBrakeGeo, tankMat);
+        muzzleBrake.rotation.x = Math.PI * 0.5;
+        muzzleBrake.position.set(0, hullH + turretH * 0.5, barrelL + boxL + (muzzleBrakeL * 0.5));
+        group.add(muzzleBrake);
+
+        const exhaustR = 0.25;       
+        const exhaustH = 0.95;       
+        const exhaustMat = new THREE.MeshPhongMaterial({ color: 0x444444 }); 
+        
+        [-1, 1].forEach(side => {
+            const exhaust = new THREE.Mesh(new THREE.CylinderGeometry(exhaustR, exhaustR, exhaustH, 16), exhaustMat);
+            const posX = side * (exhaustR + 0.08);
+            const posY = clearance + lowerH + (upperH * 0.1);
+            const posZ = - (upperShortenedL * 0.5) - deltaL * 0.5 - (exhaustR * 0.9);
+            
+            exhaust.position.set(posX, posY, posZ);
+            group.add(exhaust);
+        });
 
         const canvas = document.createElement('canvas'); canvas.width = 512; canvas.height = 128;
         const ctx = canvas.getContext('2d'); ctx.font = "bold 45px sans-serif"; ctx.fillStyle = "#333"; ctx.textAlign = "center";
@@ -489,13 +492,14 @@
 
     function updateScene() {
         const hA = parseFloat(document.getElementById('heightA').value)||158, hB = parseFloat(document.getElementById('heightB').value)||171.5;
-        const nameTank = document.getElementById('nameTank').value || '戦車';
-        const colorTank = document.getElementById('colorTank').value || '#556b2f';
-        const hTank = parseFloat(document.getElementById('heightTank').value) || 268;
-        const wTank = parseFloat(document.getElementById('widthTank').value) || 288;
-        const lTank = parseFloat(document.getElementById('lengthTank').value) || 662;
-        const barrelLTank = parseFloat(document.getElementById('barrelLengthTank').value) || 280;
-        const barrelCaliberTank = parseFloat(document.getElementById('barrelCaliberTank').value) || 75;
+        const colorTank = document.getElementById('colorTank').value || '#4a5056';
+        
+        const nameTank = 'ティーガー';
+        const hTank = 300.0;
+        const wTank = 356.0; 
+        const lTank = 632.0; 
+        const barrelLTank = 365.0; 
+        const barrelCaliberTank = 88;
         
         let hullHTank = hTank * (2 / 3);
         let turretHTank = hTank * (1 / 3);
@@ -548,18 +552,17 @@
             }
 
             camera.up.set(0, 1, 0);
+            const cosX = Math.cos(rotation.x);
             camera.position.set(
-                centerPos.x + Math.sin(rotation.y) * camDist, 
+                centerPos.x + Math.sin(rotation.y) * cosX * camDist, 
                 centerPos.y + Math.sin(rotation.x) * camDist, 
-                centerPos.z + Math.cos(rotation.y) * camDist
+                centerPos.z + Math.cos(rotation.y) * cosX * camDist
             );
             camera.lookAt(centerPos);
         } else {
             const self = (currentView === 'A' ? personA : personB);
             const eyePos = new THREE.Vector3(0, self.userData.eyeY, 0);
-            // カメラ位置をキャラクターの目線に設定
             camera.position.copy(self.position).add(eyePos);
-            // 身体の向きと、視線操作(rotation.y)を組み合わせて正面を向くように調整（180度反転）
             camera.rotation.set(rotation.x, self.rotation.y + rotation.y + Math.PI, 0);
         }
         renderer.render(scene, camera);
@@ -569,7 +572,9 @@
         const c = document.getElementById('canvas-container');
         const move = (dx, dy) => {
             rotation.y -= dx * 0.005; rotation.x -= dy * 0.005;
-            if (currentView !== '3rd') {
+            if (currentView === '3rd') {
+                rotation.x = Math.max(-1.54, Math.min(1.54, rotation.x));
+            } else {
                 rotation.x = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, rotation.x));
             }
         };
@@ -580,8 +585,8 @@
 
         c.addEventListener('wheel', e => {
             if (currentView === '3rd') {
-                camDist += e.deltaY * 0.002;
-                camDist = Math.max(0.5, Math.min(10, camDist));
+                camDist += e.deltaY * 0.005;
+                camDist = Math.max(0.5, Math.min(30, camDist));
             }
         }, { passive: true });
 
@@ -609,8 +614,8 @@
             } else if (e.touches.length === 2 && initialPinchDist !== null && currentView === '3rd') {
                 if (e.cancelable) e.preventDefault();
                 const currentDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-                camDist -= (currentDist - initialPinchDist) * 0.005;
-                camDist = Math.max(0.5, Math.min(10, camDist));
+                camDist -= (currentDist - initialPinchDist) * 0.01;
+                camDist = Math.max(0.5, Math.min(30, camDist));
                 initialPinchDist = currentDist;
             }
         }, { passive: false });
@@ -631,8 +636,8 @@
     function shareToX() {
         const nA = document.getElementById('nameA').value || 'A';
         const hA = parseFloat(document.getElementById('heightA').value) || 158.0;
-        const nameTank = document.getElementById('nameTank').value || '戦車';
-        const hTank = parseFloat(document.getElementById('heightTank').value) || 268.0;
+        const nameTank = 'ティーガーI';
+        const hTank = 300.0;
         const text = `${nA}(${hA.toFixed(1)}cm)と${nameTank}(全高:${hTank.toFixed(0)}cm)の体格差！\n#戦車体格差シミュレーター\n`;
         window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(window.location.href)}`, '_blank');
     }
