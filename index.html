@@ -685,7 +685,7 @@
 
         c.addEventListener('wheel', e => {
             if (currentView === '3rd') {
-                camDist += e.deltaY * 0.005;
+                camDist += e.deltaY * 0.002;
                 camDist = Math.max(0.5, Math.min(30, camDist));
             }
         }, { passive: true });
@@ -714,7 +714,7 @@
             } else if (e.touches.length === 2 && initialPinchDist !== null && currentView === '3rd') {
                 if (e.cancelable) e.preventDefault();
                 const currentDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-                camDist -= (currentDist - initialPinchDist) * 0.01;
+                camDist -= (currentDist - initialPinchDist) * 0.005;
                 camDist = Math.max(0.5, Math.min(30, camDist));
                 initialPinchDist = currentDist;
             }
