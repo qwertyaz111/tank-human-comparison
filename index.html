@@ -357,7 +357,7 @@
 
     function createMannequin(color, heightCm, gender, name, role) {
         const group = new THREE.Group();
-        const h = heightCm * 0.01;
+        const h = heightCm * 0.01 / 1.039; // 頭頂（hの1.039倍）を入力身長に合わせる基準寸法（戦車の固定寸法は不変）
         const bodyMat = new THREE.MeshPhongMaterial({ color: color, transparent: true, opacity: 0.85 });
         const eyeMat = new THREE.MeshBasicMaterial({ color: 0x222222 });
 
